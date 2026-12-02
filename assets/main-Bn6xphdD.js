@@ -6159,7 +6159,7 @@ Drop the Beat ability has an initial cooldown of 10 seconds.`,
         ],
         Defaults: {
           Detections: { Flying: !1, Hidden: !0, Lead: !1 },
-          Attributes: { BurnDamage: 0, TickRate: 0, BurnTime: 0, BurnCooldown: 0, MaxHits: 2, ParryLength: 0.75 },
+          Attributes: { BurnDamage: 0, TickRate: 0, BurnTime: 0, BurnCooldown: 0, MaxHits: 2, WarCryBuff: 65, ParryLength: 0.75 },
           Abilities: [
             {
               Name: "War Cry",
@@ -16366,6 +16366,7 @@ class aA {
       case "BatteryDropChance":
       case "ParryDamageBuff":
       case "CoordinationBuff":
+      case "WarCryBuff":
         return I.format(A) + "%";
       case "BuffLength":
       case "BurnTime":
