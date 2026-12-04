@@ -4935,7 +4935,6 @@ Drop the Beat ability has an initial cooldown of 10 seconds.`,
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/3/39/Common1Image.png/revision/latest/scale-to-width-down/200?cb=20240704133806",
             Stats: {
-              Detections: { Flying: !1, Hidden: !1, Lead: !0 },
               Cooldown: 1.15,
               Range: 12,
               Damage: 6,
@@ -4964,7 +4963,6 @@ Drop the Beat ability has an initial cooldown of 10 seconds.`,
               Attributes: {
                 ChainRange: 12.5,
               },
-              Detections: { Flying: !0, Hidden: !1, Lead: !0 },
               Damage: 20,
             },
             Title: "Faraday's Vest",
