@@ -14811,7 +14811,8 @@ class BA {
           "Biologist",
           "Medic",
           "Archer",
-          "Star Cannon"
+          "Star Cannon",
+          "Time Dilator"
         ],
         Value: (A) => {
           const g = A.Damage / A.Cooldown;
