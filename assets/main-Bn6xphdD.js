@@ -4933,7 +4933,7 @@ Drop the Beat ability has an initial cooldown of 10 seconds.`,
     {
       Default: {
         Defaults: {
-          Limit: 7,
+          Limit: 2,
           Detections: { Flying: !0, Hidden: !0, Lead: !0 },
           Range: 26,
           Price: 4500,
