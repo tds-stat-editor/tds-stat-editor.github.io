@@ -4929,6 +4929,97 @@ Drop the Beat ability has an initial cooldown of 10 seconds.`,
         },
       },
     },
+    "Time Dilator":
+    {
+      Default: {
+        Defaults: {
+          Limit: 7,
+          Detections: { Flying: !0, Hidden: !0, Lead: !0 },
+          Range: 26,
+          Price: 4500,
+          Attributes: {
+            FastScale: 1.1,
+            SlowScale: 0.9,
+            ShieldRechargeTime: 6,
+            AbilityCooldown: 50,
+            ConsumableCooldowns: false,
+            UnitSpawnrate: false,
+            TowerAbilityCooldowns: false,
+          },
+          Abilities: [
+            {
+              Icon: "https://tds.wiki/images/thumb/0/01/TimeWarpFast.png/150px-TimeWarpFast.png.webp",
+              Level: 0,
+              Cost: 0,
+              Name: "Time Warp",
+              Cooldown: 50,
+              Description: `Switches the field from fast mode to slow mode, or from slow mode to fast mode. It will turn it to fast if the icon has the red arrow highlighted, if the blue arrow is highlighted instead it will turn to slow mode.
+Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each being visible in statistics.`,
+            },
+          ],
+          Cooldown: 0,
+          Damage: 0,
+        },
+        Upgrades: [
+          {
+            Image: "0",
+            Stats: {
+              Attributes: {
+                FastScale: 1.15,
+                ConsumableCooldowns: true,
+              },
+            },
+            Title: "Active Time Battle",
+            Cost: 4000,
+          },
+          {
+            Image: "0",
+            Stats: {
+              Attributes: {
+                UnitSpawnrate: true,
+              },
+            },
+            Title: "Paradox Limiters",
+            Cost: 6000,
+          },
+          {
+            Image: "0",
+            Stats: {
+              Attributes: {
+                SlowScale: 0.85,
+                FastScale: 1.2,
+              },
+            },
+            Title: "Hourglass Stabilizers",
+            Cost: 13000,
+          },
+          {
+            Image: "0",
+            Stats: {
+              Attributes: {
+                SlowScale: 0.8,
+                TowerAbilityCooldowns: true,
+                AbilityCooldown: 25,
+              },
+            },
+            Title: "Warp Drive",
+            Cost: 17000,
+          },
+          {
+            Image: "0",
+            Stats: {
+              Attributes: {
+                SlowScale: 0.75,
+                FastScale: 1.3,
+                ShieldRechargeTime: 3,
+              },
+            },
+            Title: "G.O.O.B.Y.",
+            Cost: 25000,
+          },
+        ],
+      },
+    },
     Electroshocker: {
       Default: {
         Upgrades: [
@@ -16384,6 +16475,8 @@ class aA {
       case "BuildTime":
       case "NeuralyzeDuration":
       case "Cooldown":
+      case "AbilityCooldown":
+      case "ShieldRechargeTime":
       case "SlowdownTime":
       case "WarCryDuration":
       case "AftershockCooldown":
@@ -17227,7 +17320,7 @@ class VA {
   }
   isMedicTower() {
     const A = this.viewer.getActiveSkin();
-    return A ? A.tower.name === "Medic" : !1;
+    return A ? (A.tower.name === "Medic" || A.tower.name === "Time Dilator") : !1;
   }
   getProperties() {
     const A = this.viewer.getActiveSkin().levels;
