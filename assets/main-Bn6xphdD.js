@@ -3070,7 +3070,7 @@ const cA = {
     },
     "Swat Van Gunner": {
       Level: "7B",
-      Health: 1599,
+      Health: 1500,
       Detections: { Hidden: !0, Flying: !1, Lead: !1 },
       Defense: 15,
       Speed: 4.5,
