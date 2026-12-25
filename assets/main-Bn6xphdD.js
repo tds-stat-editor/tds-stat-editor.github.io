@@ -16547,7 +16547,9 @@ class aA {
     'ExplosiveArrowCE',
     'FlameArrowMaxCE',
     'SingleTargetCE',
-    'LaserDuration'
+    'LaserDuration',
+    'FlashbangChargeThreshold',
+    'PumpTime',
   ];
   #t(A, g, I) {
     const C = A - g;
@@ -16870,6 +16872,8 @@ class WA {
       case "HologramLifetime":
       case "UnitSendCooldown":
       case "MissileTargeting":
+      case "PumpTime":
+      case "FlashbangStunTime":
         return I.format(A) + (C ? "s" : "");
       case "Range":
       case "ExplosionRadius":
