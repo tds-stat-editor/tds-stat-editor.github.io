@@ -15053,7 +15053,7 @@ class BA {
     SingleTargetDPS: {
       Default: {
         For: ['Executioner'],
-        Value: (A) => A.Damage / (A.Cooldown + 1.65),
+        Value: (A) => A.Damage / (A.Cooldown + 2.05),
       },
     },
     SingleTargetCE: {
