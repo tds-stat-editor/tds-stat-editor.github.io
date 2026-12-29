@@ -15377,7 +15377,7 @@ class BA {
       Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.BaseDPS },
     },
     BaseMaxCE: {
-      Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.BaseMaxDPS },
+      Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.MaxBaseDPS },
     },
     FlameArrowCE: {
       Default: { For: ["Archer"], Value: (A) => A.FlameArrowDPS == 0 ? 0 : A.NetCost / A.FlameArrowDPS },
