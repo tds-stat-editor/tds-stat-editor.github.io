@@ -16549,7 +16549,7 @@ class aA {
     "TrapPlacementTime",
     "CostClone",
     'FlameArrowCE',
-    'ArrowCE',
+    'BaseCE',
     'ExplosiveArrowCE',
     'FlameArrowMaxCE',
     'SingleTargetCE',
