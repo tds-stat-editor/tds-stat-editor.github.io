@@ -15308,7 +15308,7 @@ class BA {
         },
       },
     },
-    ArrowDPS: {
+    BaseDPS: {
       Default: {
         For: ["Archer"],
         Value: (A) => {
@@ -15319,6 +15319,26 @@ class BA {
           else if (A.Level <= 0) g = "Arrow 0";
           else return A.Damage / A.Cooldown;
           return this.unitManager.hasUnit(g) ? A.Damage / A.Cooldown : 0;
+        },
+      },
+    },
+    MaxBaseDPS: {
+      Default: {
+        For: ["Archer"],
+        Value: (A) => {
+          this.unitManager.load();
+          let g;
+          if (A.Level >= 5) g = "Flame Arrow 5";
+          else if (A.Level >= 4) g = "Flame Arrow 4";
+          else if (A.Level >= 3) g = "Flame Arrow 3";
+          else if (A.Level <= 2) g = "Arrow 2";
+          else if (A.Level <= 1) g = "Arrow 1";
+          else if (A.Level <= 0) g = "Arrow 0";
+          if (!this.unitManager.hasUnit(g)) return 0;
+
+          const shoegaze = this.unitManager.unitData[g];
+
+          return A.FlameArrowDPS * shoegaze.attributes.MaxHits;
         },
       },
     },
@@ -15346,18 +15366,6 @@ class BA {
         }
       },
     },
-    ShockArrowDPS: {
-      Default: {
-        For: ["Archer"],
-        Value: (A) => {
-          this.unitManager.load();
-          let g;
-          if (A.Level >= 5) g = "Shock Arrow 5";
-          else return 0;
-          return this.unitManager.hasUnit(g) ? A.Damage / A.Cooldown : 0;
-        },
-      },
-    },
     ExplosiveArrowDPS: {
       Default: {
         For: ["Archer"],
@@ -15365,17 +15373,17 @@ class BA {
           A.ExplosionDPS === 0 ? 0 : A.Damage / A.Cooldown + A.ExplosionDPS,
       },
     },
-    ArrowCE: {
-      Default: { For: ["Archer"], Value: (A) => A.ArrowDPS == 0 ? 0 : A.NetCost / A.ArrowDPS },
+    BaseCE: {
+      Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.BaseDPS },
+    },
+    BaseMaxCE: {
+      Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.BaseMaxDPS },
     },
     FlameArrowCE: {
       Default: { For: ["Archer"], Value: (A) => A.FlameArrowDPS == 0 ? 0 : A.NetCost / A.FlameArrowDPS },
     },
     FlameArrowMaxCE: {
       Default: { For: ["Archer"], Value: (A) => A.FlameArrowDPS == 0 ? 0 : A.NetCost / A.FlameArrowMaxDPS },
-    },
-    ShockArrowCE: {
-      Default: { For: ["Archer"], Value: (A) => A.ShockArrowDPS == 0 ? 0 :A.NetCost / A.ShockArrowDPS },
     },
     ExplosiveArrowCE: {
       Default: {
@@ -15726,10 +15734,9 @@ class BA {
       this.#A("BurnDPS", A),
       this.#A("PoisonDPS", A),
       this.#A("ExplosionDPS", A),
-      this.#A("ArrowDPS", A),
+      this.#A("BaseDPS", A),
       this.#A("FlameArrowDPS", A),
       this.#A("FlameArrowMaxDPS", A),
-      this.#A("ShockArrowDPS", A),
       this.#A("ExplosiveArrowDPS", A),
       this.#A("KnifeDPS", A),
       this.#A("TotalDPS", A),
@@ -15746,10 +15753,10 @@ class BA {
       this.#A("SingleTargetCE", A),
       this.#A("MinCostEfficiency", A),
       this.#A("MaxCostEfficiency", A),
-      this.#A("ArrowCE", A),
+      this.#A("BaseCE", A),
+      this.#A("BaseCE", A),
       this.#A("FlameArrowCE", A),
       this.#A("FlameArrowMaxCE", A),
-      this.#A("ShockArrowCE", A),
       this.#A("ExplosiveArrowCE", A),
       this.#A("Coverage", A),
       this.#A("BossPotential", A),
@@ -16543,7 +16550,6 @@ class aA {
     "CostClone",
     'FlameArrowCE',
     'ArrowCE',
-    'ShockArrowCE',
     'ExplosiveArrowCE',
     'FlameArrowMaxCE',
     'SingleTargetCE',
