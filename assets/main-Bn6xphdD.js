@@ -15338,7 +15338,7 @@ class BA {
 
           const shoegaze = this.unitManager.unitData[g];
 
-          return A.FlameArrowDPS * shoegaze.attributes.MaxHits;
+          return A.BaseDPS * shoegaze.attributes.MaxHits;
         },
       },
     },
@@ -15754,7 +15754,7 @@ class BA {
       this.#A("MinCostEfficiency", A),
       this.#A("MaxCostEfficiency", A),
       this.#A("BaseCE", A),
-      this.#A("BaseCE", A),
+      this.#A("BaseMaxCE", A),
       this.#A("FlameArrowCE", A),
       this.#A("FlameArrowMaxCE", A),
       this.#A("ExplosiveArrowCE", A),
