@@ -15331,9 +15331,9 @@ class BA {
           if (A.Level >= 5) g = "Flame Arrow 5";
           else if (A.Level >= 4) g = "Flame Arrow 4";
           else if (A.Level >= 3) g = "Flame Arrow 3";
-          else if (A.Level <= 2) g = "Arrow 2";
-          else if (A.Level <= 1) g = "Arrow 1";
-          else if (A.Level <= 0) g = "Arrow 0";
+          else if (A.Level >= 2) g = "Arrow 2";
+          else if (A.Level >= 1) g = "Arrow 1";
+          else if (A.Level >= 0) g = "Arrow 0";
           if (!this.unitManager.hasUnit(g)) return 0;
 
           const shoegaze = this.unitManager.unitData[g];
