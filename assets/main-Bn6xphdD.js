@@ -15322,7 +15322,7 @@ class BA {
         },
       },
     },
-    MaxBaseDPS: {
+    BaseMaxDPS: {
       Default: {
         For: ["Archer"],
         Value: (A) => {
@@ -15377,7 +15377,7 @@ class BA {
       Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.BaseDPS },
     },
     BaseMaxCE: {
-      Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.MaxBaseDPS },
+      Default: { For: ["Archer"], Value: (A) => A.BaseDPS == 0 ? 0 : A.NetCost / A.BaseMaxDPS },
     },
     FlameArrowCE: {
       Default: { For: ["Archer"], Value: (A) => A.FlameArrowDPS == 0 ? 0 : A.NetCost / A.FlameArrowDPS },
@@ -15735,6 +15735,7 @@ class BA {
       this.#A("PoisonDPS", A),
       this.#A("ExplosionDPS", A),
       this.#A("BaseDPS", A),
+      this.#A("BaseMaxDPS", A),
       this.#A("FlameArrowDPS", A),
       this.#A("FlameArrowMaxDPS", A),
       this.#A("ExplosiveArrowDPS", A),
