@@ -16557,6 +16557,7 @@ class aA {
     'LaserDuration',
     'FlashbangChargeThreshold',
     'PumpTime',
+    "BaseMaxCE",
   ];
   #t(A, g, I) {
     const C = A - g;
