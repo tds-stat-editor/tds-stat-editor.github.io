@@ -5034,7 +5034,7 @@ Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each b
               Damage: 6,
             },
             Title: "Higher Voltage",
-            Cost: 275,
+            Cost: 225,
           },
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/1/17/Electroshocker_Upgrade_2.png/revision/latest/scale-to-width-down/200?cb=20240704144048",
@@ -5048,7 +5048,7 @@ Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each b
               Damage: 8,
             },
             Title: "Improved Handling",
-            Cost: 950,
+            Cost: 900,
           },
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/3/34/Electroshocker_Upgrade_3.png/revision/latest/scale-to-width-down/200?cb=20240704144057",
@@ -5112,7 +5112,7 @@ Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each b
             DefenseMelt: 0,
             ChainRange: 10,
           },
-          Cooldown: 1.35,
+          Cooldown: 1.25,
           Damage: 5,
         },
       },
@@ -6278,16 +6278,17 @@ Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each b
           {
             Image: 3839040358,
             Stats: {
-              Cooldown: 2.45,
+              Cooldown: 2.75,
             },
             Title: "Quickscope",
-            Cost: 725,
+            Cost: 700,
           },
           {
             Image: 3839041547,
             Stats: {
-              Range: 24,
-              Damage: 96,
+              Range: 25,
+              Damage: 110,
+              Attributes: {FlyingMultiplier: 1.25}
             },
             Title: "Survivalist's Kit",
             Cost: 2850,
@@ -6296,9 +6297,9 @@ Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each b
             Image: 3839042767,
             Stats: {
               Detections: { Hidden: !0 },
-              Cooldown: 2.1,
-              Range: 26,
-              Damage: 156,
+              Cooldown: 2.25,
+              Damage: 200,
+              Attributes: {FlyingMultiplier: 1.35}
             },
             Title: "Sharp Shooter",
             Cost: 9400,
@@ -6306,20 +6307,22 @@ Cooldown listed is the Level 0 cooldown, it increases with upgrades, with each b
           {
             Image: 3839043838,
             Stats: {
-              Cooldown: 1.8,
-              Range: 27.5,
-              Damage: 225,
+              Cooldown: 2,
+              Range: 30,
+              Damage: 270,
+              Attributes: {FlyingMultiplier: 1.5},
             },
             Title: "Hunter In The Night",
-            Cost: 20000,
+            Cost: 17500,
           },
         ],
         Defaults: {
           Detections: { Flying: !0, Hidden: !1, Lead: !1 },
-          Price: 1625,
+          Attributes: { FlyingMultiplier: 1 },
+          Price: 2000,
           Range: 22,
-          Cooldown: 3.45,
-          Damage: 45,
+          Cooldown: 3.6,
+          Damage: 55,
           Limit: 10,
         },
       },
@@ -10530,13 +10533,12 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
               ],
               Attributes: {
                 DetectionBuffLength: 20,
-                FireworkChanceCap: "60%",
-                BurnDamage: 2,
+                FireworkChanceCap: 60,
+                BurnDamage: 3,
                 TickRate: 0.5,
               },
               Detections: { Flying: !1, Hidden: !1, Lead: !0 },
-              Range: 9,
-              Damage: 10,
+              Damage: 12,
             },
             Title: "Pyrotechnics",
             Cost: 2e3,
@@ -10551,12 +10553,13 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
                 "Burn Tick: 0.5 → 0.25",
               ],
               Attributes: {
-                DetectionBuffLength: 25,
+                DetectionBuffLength: 30,
                 ExplosionRadius: 2,
-                FireworkChanceCap: "70%",
+                FireworkChanceCap: 70,
                 TickRate: 0.25,
               },
-              Damage: 20,
+              Damage: 24,
+              Range: 11,
             },
             Title: "Bigger Boom",
             Cost: 6500,
@@ -10569,12 +10572,11 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
                 "FireworkChanceCap: 70% → 85%",
               ],
               Attributes: {
-                DetectionBuffLength: 30,
-                FireworkChanceCap: "85%",
-                BurnDamage: 4,
+                FireworkChanceCap: 80,
+                BurnDamage: 5,
                 TickRate: 0.25,
               },
-              Damage: 30,
+              Damage: 35,
             },
             Title: "Light the Sky",
             Cost: 12e3,
@@ -10589,14 +10591,14 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
                 "Explosion Radius: 2 → 3",
               ],
               Attributes: {
-                DetectionBuffLength: 40,
-                FireworkChanceCap: "100%",
-                BurnDamage: 7,
+                DetectionBuffLength: 60,
+                FireworkChanceCap: 100,
+                BurnDamage: 9,
                 TickRate: 0.25,
                 ExplosionRadius: 3,
               },
-              Damage: 45,
-              Range: 10,
+              Damage: 55,
+              Range: 12,
             },
             Title: "The Finale",
             Cost: 22e3,
@@ -10604,15 +10606,15 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
         ],
         Defaults: {
           Attributes: {
-            DetectionBuffLength: 15,
+            DetectionBuffLength: 10,
             ExplosionRadius: 1,
-            FireworkChanceCap: "50%",
-            BurnDamage: 1,
+            FireworkChanceCap: 50,
+            BurnDamage: 2,
             TickRate: 0.5,
-            BurnTime: 5,
+            BurnTime: 6,
           },
           Detections: { Flying: !1, Hidden: !1, Lead: !0 },
-          Range: 8,
+          Range: 10,
           Price: 1500,
           Damage: 5,
           Limit: 1,
@@ -11628,17 +11630,17 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
         Upgrades: [
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/2/2a/AssassinUpgrade1.png/revision/latest/scale-to-width-down/200?cb=20250806200313",
-            Stats: { Damage: 6, Cooldown: 0.5 },
+            Stats: { Damage: 5, Cooldown: 0.5 },
             Title: "CQC Training",
-            Cost: 450,
+            Cost: 325,
           },
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/3/3c/AssassinUpgrade2.png/revision/latest/scale-to-width-down/200?cb=20250806200314",
             Stats: {
-              Detections: { Hidden: !0, Lead: !0 },
+              Detections: { Hidden: !0 },
               Attributes: {
                 WhirlwindHit: 3,
-                WhirlwindMultiplier: 100,
+                WhirlwindMultiplier: 150,
                 WhirlwindRange: 6,
               },
               Extras: [
@@ -11646,32 +11648,33 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
                 "[Collapsible]Whirlwind Damage: NaN → 10",
                 "[Collapsible]Whirlwind Range: NaN → 6",
               ],
-              Damage: 9,
+              Damage: 6,
             },
             Title: "Umbral Tempest",
-            Cost: 625,
+            Cost: 525,
           },
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/7/77/AssassinUpgrade3.png/revision/latest/scale-to-width-down/200?cb=20250806200315",
             Stats: {
               Cooldown: 0.35,
-              Damage: 16,
+              Damage: 10,
               Extras: [
                 "[Collapsible:Upgraded Whirlwind Slash]Whirlwind Damage: 10 → 25",
               ],
             },
             Title: "Ascended Shadow",
-            Cost: 2000,
+            Cost: 1550,
           },
           {
             Image: "https://static.wikia.nocookie.net/tower-defense-sim/images/e/e0/AssassinUpgrade4.png/revision/latest/scale-to-width-down/200?cb=20250806200316",
             Stats: {
               Range: 6.5,
-              Damage: 35,
+              Detections: { Lead: !0 },
+              Damage: 18,
               Attributes: {
-                DamageThreshold: 500,
+                DamageThreshold: 750,
                 KnifePierce: 3,
-                KnifeDamage: 60,
+                KnifeDamage: 50,
                 KnifeAmount: 3,
                 KnifeRange: 10,
               },
@@ -11685,7 +11688,7 @@ Through splash damage, flying enemies may be hit indirectly if another detectabl
               ],
             },
             Title: "Death Arms Ninja",
-            Cost: 6800,
+            Cost: 4300,
           },
         ],
       },
@@ -16861,6 +16864,7 @@ class WA {
       case "Slowdown":
       case "DamageBoost":
       case "FortifyDebuffTimeReduction":
+      case "FireworkChanceCap":
         return I.format(A) + "%";
       case "Duration":
       case "MissileCooldown":
@@ -17319,6 +17323,10 @@ class VA {
     const A = this.viewer.getActiveSkin();
     return A ? (A.tower.name === "Medic" || A.tower.name === "Time Dilator") : !1;
   }
+  isThatFuckingTowerThatIHate() {
+    const A = this.viewer.getActiveSkin();
+    return A ? (A.tower.name === "Firework Technician") : !1;
+  }
   getProperties() {
     const A = this.viewer.getActiveSkin().levels;
     return [...A.attributes, ...A.complexAttributes];
@@ -17391,6 +17399,10 @@ class VA {
               A === "Hidden" ||
               A === "Flying" ||
               A === "Lead")) ||
+          (this.isThatFuckingTowerThatIHate() && 
+            (A === "Cooldown" ||
+            A === "Hidden" ||
+            A === "Flying")) ||
           (this.isBiologistTower() &&
             (A === "Damage" ||
               A === "Hidden" ||
